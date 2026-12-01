@@ -1,0 +1,6 @@
+# Perfil com MySQL 8 / MariaDB 10.6+. Credenciais SEMPRE por variável de ambiente.
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/biblioteca}
+    username: ${DB_USER:biblioteca}
+    password: ${DB_PASSWORD:}

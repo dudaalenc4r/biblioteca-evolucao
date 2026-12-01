@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Usuários')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="container">
+    <h1>Usuários</h1>
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+
+    <table class="table">
+        <thead>
+        <tr>
+            <th scope="col">Nome</th>
+            <th scope="col">E-mail</th>
+            <th scope="col">Acesso por</th>
+            <th scope="col">Perfil</th>
+            <th scope="col">Situação</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="u : ${users}" th:classappend="${!u.enabled} ? 'row-muted'">
+            <td th:text="${u.name}">Nome</td>
+            <td th:text="${u.email}">email</td>
+            <td th:text="${u.provider.name() == 'LOCAL'} ? 'E-mail e senha' : (${u.provider.name() == 'GOOGLE'} ? 'Google' : 'GitHub')">E-mail e senha</td>
+            <td>
+                <form th:action="@{/admin/users/{id}/role(id=${u.id})}" method="post" class="inline">
+                    <label class="sr-only" th:for="'role-' + ${u.id}">Perfil</label>
+                    <select th:id="'role-' + ${u.id}" name="role">
+                        <option th:each="r : ${roles}" th:value="${r}" th:selected="${r == u.role}"
+                                th:text="${r.name() == 'ADMIN'} ? 'Administrador' : 'Leitor'">Leitor</option>
+                    </select>
+                    <button type="submit" class="btn btn-small">Salvar</button>
+                </form>
+            </td>
+            <td>
+                <form th:action="@{/admin/users/{id}/enabled(id=${u.id})}" method="post" class="inline">
+                    <input type="hidden" name="enabled" th:value="${!u.enabled}">
+                    <span th:text="${u.enabled} ? 'Ativo' : 'Desativado'">Ativo</span>
+                    <button type="submit" class="btn btn-small" th:text="${u.enabled} ? 'Desativar' : 'Reativar'">Desativar</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

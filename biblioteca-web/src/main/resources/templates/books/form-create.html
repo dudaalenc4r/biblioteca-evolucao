@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Cadastrar livro')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="container narrow">
+    <p><a th:href="@{/books}">← Voltar ao acervo</a></p>
+    <h1>Cadastrar livro</h1>
+    <form th:action="@{/books}" th:object="${form}" method="post" class="form card" novalidate>
+        <label for="code">Código</label>
+        <input id="code" type="text" th:field="*{code}" th:errorclass="invalid">
+        <p class="hint">Letras, números e hífen. Não pode ser alterado depois.</p>
+        <p class="field-error" th:if="${#fields.hasErrors('code')}" th:errors="*{code}">erro</p>
+
+        <th:block th:replace="~{books/fields :: common}"></th:block>
+
+        <div class="actions">
+            <button type="submit" class="btn btn-primary">Salvar</button>
+            <a class="btn btn-link" th:href="@{/books}">Cancelar</a>
+        </div>
+    </form>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

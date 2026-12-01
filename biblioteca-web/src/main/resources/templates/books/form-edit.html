@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Editar livro')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="container narrow">
+    <p><a th:href="@{/books/{id}(id=${book.id})}">← Voltar ao livro</a></p>
+    <h1>Editar livro <span class="mono muted" th:text="${book.code}">COD</span></h1>
+    <form th:action="@{/books/{id}(id=${book.id})}" th:object="${form}" method="post" class="form card" novalidate>
+        <th:block th:replace="~{books/fields :: common}"></th:block>
+        <div class="actions">
+            <button type="submit" class="btn btn-primary">Salvar alterações</button>
+            <a class="btn btn-link" th:href="@{/books/{id}(id=${book.id})}">Cancelar</a>
+        </div>
+    </form>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

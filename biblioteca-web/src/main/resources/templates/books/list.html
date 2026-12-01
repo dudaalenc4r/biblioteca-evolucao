@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Acervo')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="container">
+    <div class="page-head">
+        <h1>Acervo</h1>
+        <a sec:authorize="hasRole('ADMIN')" class="btn btn-primary" th:href="@{/books/new}">Cadastrar livro</a>
+    </div>
+
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+
+    <form th:action="@{/books}" method="get" class="search" role="search">
+        <label for="q" class="sr-only">Buscar por título</label>
+        <input id="q" name="q" type="search" th:value="${q}" placeholder="Buscar por título">
+        <button type="submit" class="btn">Buscar</button>
+        <a th:if="${!#strings.isEmpty(q)}" th:href="@{/books}" class="btn btn-link">Limpar</a>
+    </form>
+
+    <p class="muted" th:if="${books.totalElements == 0}">Nenhum livro encontrado.</p>
+
+    <table class="table" th:if="${books.totalElements > 0}">
+        <thead>
+        <tr>
+            <th scope="col">Código</th>
+            <th scope="col">Título</th>
+            <th scope="col">Autor</th>
+            <th scope="col">Local</th>
+            <th scope="col">Situação</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="book : ${books.content}">
+            <td class="mono" th:text="${book.code}">COD</td>
+            <td><a th:href="@{/books/{id}(id=${book.id})}" th:text="${book.title}">Título</a></td>
+            <td th:text="${book.author}">Autor</td>
+            <td th:text="${book.section} + ' · ' + ${book.shelf}">Seção · Prateleira</td>
+            <td><span class="status" th:classappend="${book.available} ? 'status-ok' : 'status-busy'"
+                      th:text="${book.statusLabel}">Disponível</span></td>
+        </tr>
+        </tbody>
+    </table>
+
+    <nav class="pager" th:if="${books.totalPages > 1}" aria-label="Paginação">
+        <a th:if="${books.hasPrevious()}" class="btn"
+           th:href="@{/books(q=${q}, page=${books.number - 1})}">Anterior</a>
+        <span th:text="'Página ' + ${books.number + 1} + ' de ' + ${books.totalPages}">Página 1 de 1</span>
+        <a th:if="${books.hasNext()}" class="btn"
+           th:href="@{/books(q=${q}, page=${books.number + 1})}">Próxima</a>
+    </nav>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

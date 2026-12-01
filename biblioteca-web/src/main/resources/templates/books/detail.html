@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head(${book.title})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="container narrow">
+    <p><a th:href="@{/books}">← Voltar ao acervo</a></p>
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+
+    <article class="card">
+        <h1 th:text="${book.title}">Título</h1>
+        <p class="muted" th:text="${book.author}">Autor</p>
+
+        <dl class="details">
+            <dt>Código</dt>
+            <dd class="mono" th:text="${book.code}">COD</dd>
+            <dt>Número de série</dt>
+            <dd th:text="${book.serialNumber} ?: '—'">—</dd>
+            <dt>Local</dt>
+            <dd th:text="'Seção ' + ${book.section} + ', prateleira ' + ${book.shelf}">Seção</dd>
+            <dt>Custo</dt>
+            <dd th:text="'R$ ' + ${#numbers.formatDecimal(book.cost, 1, 'POINT', 2, 'COMMA')}">R$ 0,00</dd>
+            <dt>Situação</dt>
+            <dd><span class="status" th:classappend="${book.available} ? 'status-ok' : 'status-busy'"
+                      th:text="${book.statusLabel}">Disponível</span></dd>
+        </dl>
+
+        <div class="actions">
+            <form th:if="${book.available}" th:action="@{/books/{id}/borrow(id=${book.id})}" method="post">
+                <button type="submit" class="btn btn-primary">Pegar emprestado</button>
+            </form>
+            <th:block sec:authorize="hasRole('ADMIN')">
+                <a class="btn" th:href="@{/books/{id}/edit(id=${book.id})}">Editar</a>
+                <form th:action="@{/books/{id}/delete(id=${book.id})}" method="post">
+                    <button type="submit" class="btn btn-danger">Excluir</button>
+                </form>
+            </th:block>
+        </div>
+        <p class="hint" th:if="${book.available}" th:text="'Prazo de devolução: ' + ${loanDays} + ' dias. Atrasos geram multa diária.'">Prazo</p>
+    </article>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

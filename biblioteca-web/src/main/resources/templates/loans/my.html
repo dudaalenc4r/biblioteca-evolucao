@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Meus empréstimos')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="container">
+    <h1>Meus empréstimos</h1>
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+
+    <p class="muted" th:if="${#lists.isEmpty(loans)}">
+        Você ainda não pegou livros. <a th:href="@{/books}">Ver o acervo</a>.
+    </p>
+
+    <table class="table" th:unless="${#lists.isEmpty(loans)}">
+        <thead>
+        <tr>
+            <th scope="col">Livro</th>
+            <th scope="col">Retirada</th>
+            <th scope="col">Devolver até</th>
+            <th scope="col">Devolução</th>
+            <th scope="col">Multa</th>
+            <th scope="col"><span class="sr-only">Ações</span></th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="loan : ${loans}" th:classappend="${loan.overdue} ? 'row-warn'">
+            <td><span class="mono" th:text="${loan.bookCode}">COD</span> · <span th:text="${loan.bookTitle}">Título</span></td>
+            <td th:text="${#temporals.format(loan.borrowedDate, 'dd/MM/yyyy')}">01/01/2026</td>
+            <td>
+                <span th:text="${#temporals.format(loan.dueDate, 'dd/MM/yyyy')}">15/01/2026</span>
+                <span class="status status-busy" th:if="${loan.overdue}">atrasado</span>
+            </td>
+            <td th:text="${loan.returnedDate} ? ${#temporals.format(loan.returnedDate, 'dd/MM/yyyy')} : 'Em aberto'">—</td>
+            <td th:text="'R$ ' + ${#numbers.formatDecimal(loan.currentFine, 1, 'POINT', 2, 'COMMA')}">R$ 0,00</td>
+            <td>
+                <form th:if="${loan.active}" th:action="@{/loans/{id}/return(id=${loan.id})}" method="post">
+                    <button type="submit" class="btn">Devolver</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+    <p class="hint">Em empréstimos em aberto, a multa mostrada é a que seria cobrada se a devolução fosse hoje.</p>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

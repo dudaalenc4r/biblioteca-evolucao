@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Avaliação')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="container narrow">
+    <h1>Avalie a biblioteca</h1>
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+
+    <article class="card" th:if="${myFeedback}">
+        <p>Você avaliou a biblioteca como <strong th:text="${myFeedback.ratingLabel}">Bom</strong>.</p>
+        <p class="muted" th:if="${myFeedback.comment}" th:text="${myFeedback.comment}">comentário</p>
+        <p class="hint">Cada leitor envia uma avaliação.</p>
+    </article>
+
+    <form th:unless="${myFeedback}" th:action="@{/feedback}" th:object="${form}" method="post" class="form card">
+        <fieldset>
+            <legend>Como foi sua experiência?</legend>
+            <label class="radio" th:each="r : ${ratings}">
+                <input type="radio" th:field="*{rating}" th:value="${r}">
+                <span th:text="${r.label}">Bom</span>
+            </label>
+        </fieldset>
+        <p class="field-error" th:if="${#fields.hasErrors('rating')}" th:errors="*{rating}">erro</p>
+
+        <label for="comment">Comentário <span class="muted">(opcional)</span></label>
+        <textarea id="comment" th:field="*{comment}" rows="4" maxlength="500"></textarea>
+        <p class="field-error" th:if="${#fields.hasErrors('comment')}" th:errors="*{comment}">erro</p>
+
+        <button type="submit" class="btn btn-primary">Enviar avaliação</button>
+    </form>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

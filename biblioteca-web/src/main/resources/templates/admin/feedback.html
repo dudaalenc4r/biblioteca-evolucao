@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Avaliações')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="container">
+    <h1>Avaliações dos leitores</h1>
+    <p class="muted" th:if="${#lists.isEmpty(feedbacks)}">Nenhuma avaliação recebida.</p>
+    <table class="table" th:unless="${#lists.isEmpty(feedbacks)}">
+        <thead>
+        <tr>
+            <th scope="col">Leitor</th>
+            <th scope="col">Avaliação</th>
+            <th scope="col">Comentário</th>
+            <th scope="col">Data</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="f : ${feedbacks}">
+            <td th:text="${f.userName}">Nome</td>
+            <td th:text="${f.ratingLabel}">Bom</td>
+            <td th:text="${f.comment} ?: '—'">—</td>
+            <td th:text="${#temporals.format(f.createdDate, 'dd/MM/yyyy')}">01/01/2026</td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

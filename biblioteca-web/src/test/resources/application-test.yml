@@ -1,0 +1,14 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:biblioteca-test;MODE=MySQL;DATABASE_TO_LOWER=TRUE;CASE_INSENSITIVE_IDENTIFIERS=TRUE;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+  flyway:
+    locations: classpath:db/migration
+
+app:
+  bootstrap:
+    admin-email: ""
+    admin-password: ""
+    demo-member-email: ""
+    demo-member-password: ""

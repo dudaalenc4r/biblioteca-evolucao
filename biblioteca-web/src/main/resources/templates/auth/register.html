@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Cadastro')}"></head>
+<body class="auth-page">
+<main class="auth-card">
+    <img class="auth-logo" th:src="@{/images/logo.png}" alt="" width="64" height="64">
+    <h1>Criar conta de leitor</h1>
+
+    <form th:action="@{/register}" th:object="${form}" method="post" class="form" novalidate>
+        <p class="alert alert-error" role="alert" th:if="${#fields.hasGlobalErrors()}"
+           th:each="err : ${#fields.globalErrors()}" th:text="${err}">erro</p>
+
+        <label for="name">Nome</label>
+        <input id="name" type="text" th:field="*{name}" autocomplete="name" th:errorclass="invalid">
+        <p class="field-error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}">erro</p>
+
+        <label for="email">E-mail</label>
+        <input id="email" type="email" th:field="*{email}" autocomplete="email" th:errorclass="invalid">
+        <p class="field-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}">erro</p>
+
+        <label for="mobile">Celular <span class="muted">(opcional)</span></label>
+        <input id="mobile" type="tel" th:field="*{mobile}" autocomplete="tel" th:errorclass="invalid">
+        <p class="field-error" th:if="${#fields.hasErrors('mobile')}" th:errors="*{mobile}">erro</p>
+
+        <label for="password">Senha</label>
+        <input id="password" type="password" th:field="*{password}" autocomplete="new-password" th:errorclass="invalid">
+        <p class="hint">Mínimo de 8 caracteres, com letras e números.</p>
+        <p class="field-error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}">erro</p>
+
+        <label for="confirmPassword">Confirme a senha</label>
+        <input id="confirmPassword" type="password" th:field="*{confirmPassword}" autocomplete="new-password"
+               th:errorclass="invalid">
+        <p class="field-error" th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}">erro</p>
+
+        <button type="submit" class="btn btn-primary btn-block">Criar conta</button>
+    </form>
+
+    <p class="muted center">Já tem conta? <a th:href="@{/login}">Entrar</a></p>
+</main>
+</body>
+</html>

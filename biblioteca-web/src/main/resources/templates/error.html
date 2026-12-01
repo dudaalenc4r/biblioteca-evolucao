@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Erro')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="container narrow">
+    <article class="card">
+        <h1 th:switch="${status}">
+            <span th:case="403">Acesso negado</span>
+            <span th:case="404">Página não encontrada</span>
+            <span th:case="409">Conflito</span>
+            <span th:case="422">Não foi possível concluir</span>
+            <span th:case="*">Algo deu errado</span>
+        </h1>
+        <p th:if="${message != null and !#strings.isEmpty(message) and message != 'No message available'}"
+           th:text="${message}">mensagem</p>
+        <p th:if="${status == 403}" class="muted">Sua conta não tem permissão para acessar esta página.</p>
+        <p th:if="${status == 500}" class="muted">Tente novamente em instantes. Se o problema continuar, avise a biblioteca.</p>
+        <p><a class="btn" th:href="@{/books}">Voltar ao acervo</a></p>
+    </article>
+</main>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title} + ' · Biblioteca'">Biblioteca</title>
+    <link rel="icon" th:href="@{/images/logo.png}">
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+
+<header th:fragment="header" class="topbar">
+    <a class="brand" th:href="@{/books}">
+        <img th:src="@{/images/logo.png}" alt="" width="32" height="32">
+        <span>Biblioteca</span>
+    </a>
+    <nav class="menu" sec:authorize="isAuthenticated()">
+        <a th:href="@{/books}">Acervo</a>
+        <a th:href="@{/loans}">Meus empréstimos</a>
+        <a th:href="@{/feedback}">Avaliação</a>
+        <th:block sec:authorize="hasRole('ADMIN')">
+            <span class="menu-sep">Administração:</span>
+            <a th:href="@{/admin/loans}">Empréstimos ativos</a>
+            <a th:href="@{/admin/users}">Usuários</a>
+            <a th:href="@{/admin/feedback}">Avaliações</a>
+        </th:block>
+    </nav>
+    <div class="session" sec:authorize="isAuthenticated()">
+        <span class="who">
+            <span sec:authentication="principal.displayName">Nome</span>
+            <span class="badge" sec:authorize="hasRole('ADMIN')">admin</span>
+        </span>
+        <form th:action="@{/logout}" method="post">
+            <button type="submit" class="btn btn-link">Sair</button>
+        </form>
+    </div>
+</header>
+
+<div th:fragment="alerts">
+    <p class="alert alert-success" role="status" th:if="${success}" th:text="${success}">ok</p>
+    <p class="alert alert-error" role="alert" th:if="${error}" th:text="${error}">erro</p>
+</div>
+
+<footer th:fragment="footer" class="footer">
+    Sistema de Biblioteca · evolução do sistema legado em Java Swing para Spring Boot MVC
+</footer>
+
+</body>
+</html>
